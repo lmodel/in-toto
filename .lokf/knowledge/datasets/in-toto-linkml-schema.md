@@ -30,7 +30,7 @@ sources:
     title: the schema := line
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:21:07Z"
+  at: "2026-12-14T22:02:38Z"
 status: draft
 ---
 
@@ -40,7 +40,7 @@ status: draft
 
 `in_toto_core` imports only the LinkML types. It defines the framework's field types: `in_toto_resource_uri` and `in_toto_type_uri`, each a URI whose scheme and authority are lowercase, and `in_toto_timestamp`, a UTC time in RFC 3339 form. It defines the slots `resource_uri`, `digest` and `predicate`, the statement's predicate. It also defines seven classes: `InTotoDigestSet` with its 24 named algorithms and `additional_digests`, `InTotoAdditionalDigest`, `InTotoAnnotation`, `InTotoResourceDescriptor`, `InTotoStatementSubject`, `InTotoStatement` and the abstract `InTotoPredicate`, whose `predicate_kind` names a predicate's class. A resource descriptor needs a URI, a digest or content, and a statement's subjects each need a digest. `media_type` carries `dcat:mediaType`, and `algorithm` carries `spdx:algorithm`: the IRIs LOKF gives the same keys.[^in_toto_core.yaml]
 
-`in_toto_predicates` imports the core. It defines the class `InTotoPredicateType` for a predicate type named by its URI, `InTotoObjectEntry` for a key of an object the framework leaves open, and the eight vetted predicates with the 15 classes they hold. Each predicate names the type URI its statements carry in `exact_mappings`, under the `in_toto:` prefix. Its two enums are `InTotoTestResultValue` (`PASSED`, `WARNED` or `FAILED`) and `InTotoVettedPredicate`, the thirteen vetted types.[^in_toto_predicates.yaml]
+`in_toto_predicates` imports the core. It defines the class `InTotoPredicateType` for a predicate type named by its URI, `InTotoObjectEntry` for a key of an object the framework leaves open, and the eight vetted predicates with the 22 classes they hold. Each predicate names the type URI its statements carry in `exact_mappings`, under the `in_toto:` prefix. Its two enums are `InTotoTestResultValue` (`PASSED`, `WARNED` or `FAILED`) and `InTotoVettedPredicate`, the thirteen vetted types.[^in_toto_predicates.yaml]
 
 ## Domain schema
 

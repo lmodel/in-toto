@@ -14,8 +14,10 @@ sources:
     title: the five update entries
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:05:06Z"
+  at: "2026-12-14T22:02:38Z"
 status: draft
+relatedTo:
+  - https://w3id.org/lmodel/in-toto/knowledge/policies/ai-covenant
 ---
 
 # Security policy
@@ -26,7 +28,7 @@ The repository releases the schema, the Python models generated from it, and the
 
 Every workflow declares `permissions: {}` at the top, pins its actions to commit hashes and runs harden-runner in audit mode. Dependabot keeps the pins, the package's lock, the sidecar's lock, the website's lock and the release tools' npm lock current, each monthly.[^dependabot.yml]
 
-The policy says that a ruleset on `main` blocks deletion and force-pushes and keeps the history linear. It names two settings not yet in force: required reviewers on the `release` Environment, and secret scanning with push protection. It leaves out the in-toto Attestation Framework itself, LinkML, a compromised runner or harness, and whether the knowledge bundle is true.
+The policy says that a ruleset on `main` blocks deletion and force-pushes and keeps the history linear. It names two settings not yet in force: required reviewers on the `release` Environment, and secret scanning with push protection. It leaves out the in-toto Attestation Framework itself, LinkML, a compromised runner or harness, and whether the knowledge bundle is true, whose human-accountability rules `AI_COVENANT.md` sets.
 
 [^security.md]: SECURITY.md, every section
 [^dependabot.yml]: .github/dependabot.yml, the five entries
