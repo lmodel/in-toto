@@ -14,8 +14,11 @@ sources:
     title: the release tools' package.json and package-lock.json
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T20:57:46Z"
+  at: "2026-12-14T22:02:38Z"
 status: draft
+relatedTo:
+  - https://w3id.org/lmodel/in-toto/knowledge/workflows/knowledge-release
+  - https://w3id.org/lmodel/in-toto/knowledge/playbooks/release
 ---
 
 # Semantic release (semantic-release.yml)

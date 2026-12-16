@@ -11,8 +11,10 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T16:14:35Z"
+  at: "2026-12-14T22:02:38Z"
 status: draft
+relatedTo:
+  - https://w3id.org/lmodel/in-toto/knowledge/playbooks/update-upstream-pins
 ---
 
 # Upstream watch (upstream-watch.yaml)

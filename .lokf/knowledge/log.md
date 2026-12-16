@@ -1,5 +1,23 @@
 # Change Log
 
+## 2026-12-14
+
+* **Changed**: the eight vetted predicates hold 22 classes, not 15, recounted from `src/in_toto_linkml/schema/in_toto_predicates.yaml`.
+* **Changed**: README.md says a host imports the copy's shared in-toto layer or slsa v0.7.0's, not both merged into one namespace.
+* **Changed**: README.md's Mappings section borrows SPDX 3.0.1, DCAT and EARL 1.0 terms; the schema does not borrow from no other vocabulary.
+* **Changed**: `.github/workflows/` now holds eleven files; `codeql.yml` and `scorecard.yml` are standard security scanning with no concept of their own, added to exclusions.
+* **Changed**: `website/README.md` also documents `scripts/build.sh preview`, which the concept left out.
+* **Changed**: the workflow now has six jobs (earlier, refresh, apply, publish, record, keep); the skill install no longer pins `TRUST_LADDER_SKILLS_REF`, but installs from the `ktl` package `.lokf/pyproject.toml` pins.
+* **Changed**: there is no `release` job; the tag check is a step of `pack`. `pack` also builds an evidence table, and `attach` attests build provenance; the Copilot skills step is gated by `KNOWLEDGE_M365_ENABLED`.
+* **Changed**: the workflow runs every day at 04:10 UTC, not every Monday; there is no `review` job or `KNOWLEDGE_SYNC_REVIEW_ENVIRONMENT`, only an attached artifact for a person to apply by hand.
+* **Changed**: `SPEC.md` is also a trigger path; the `just` step links the sidecar's pinned copy or falls back to its own install, not only a link.
+* **Changed**: linked to the in-toto LinkML schema concept, which `lokf-adapt-check` holds `.lokf/schema/in-toto.yaml` to.
+* **Changed**: linked to Knowledge Release and Cut a release, which the body already names.
+* **Changed**: linked to Update the upstream pins, which the body already names.
+* **Changed**: linked to the Knowledge Librarian workflow, which the covenant's four rules for the scheduled librarian describe.
+* **Changed**: restored `SECURITY.md`'s citation of `AI_COVENANT.md` for the bundle's truthfulness, and linked the two policies.
+* **Changed**: the `validate` job runs only `just lokf-check-refs`, not a separate `just lokf-validate`, and also checks run records.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

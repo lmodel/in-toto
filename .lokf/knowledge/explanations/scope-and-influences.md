@@ -16,7 +16,7 @@ sources:
     title: Modules and Left out
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T21:20:44Z"
+  at: "2026-12-14T22:02:38Z"
 status: draft
 ---
 
@@ -24,7 +24,7 @@ status: draft
 
 The README says that the schema renders the in-toto Attestation Framework at release v1.2.0: the statement, the resource descriptor and the digest set, the predicate types, and eight vetted predicates.[^readme.md] Its one influence is lmodel/slsa. It follows slsa's module layout, release asset and governance files, and keeps slsa's names for the statement layer, so that slsa can import the core module alone.[^about.md]
 
-It maps each predicate to the type URI its statements carry, in `exact_mappings`, and gives `media_type` and `algorithm` the IRIs LOKF gives the same keys. It borrows from no other vocabulary.
+It maps each predicate to the type URI its statements carry, in `exact_mappings`, and gives `media_type` and `algorithm` the IRIs LOKF gives the same keys. SPDX 3.0.1 and DCAT also give close mappings for annotations, download locations, media types, package URLs, build times, digests and vulnerabilities, checked against the lmodel/spdx release, and EARL 1.0 gives the Test Result values `PASSED` and `FAILED`; the framework itself states none of these.[^readme.md]
 
 It leaves out:
 

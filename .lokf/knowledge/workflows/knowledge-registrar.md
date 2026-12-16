@@ -11,7 +11,7 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T16:14:35Z"
+  at: "2026-12-14T22:02:38Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -20,6 +20,6 @@ verified:
 
 # Knowledge Registrar (knowledge-registrar.yaml)
 
-`.github/workflows/knowledge-registrar.yaml` is the workflow named "Knowledge Registrar", a copy of the ktl-sidecar template. It runs on pull requests that touch `.lokf/` or `knowledge_bundle/`, every Monday at 06:00 UTC and by hand.[^knowledge-registrar.yaml] Its `validate` job installs the sidecar's toolkit with `uv sync --locked`, runs `just lokf-validate` and `just lokf-check-refs` against the domain schema the sidecar's justfile names, and runs `.lokf/scripts/knowledge-conventions.sh`. Its `provenance` job reads the pull request's reviews and commits to check that each new `human:` confirmation is backed by that person's approval or signed commit. When `KNOWLEDGE_CURATION_ENVIRONMENT` is set, an optional `attestation` job runs in the Environment it names. Every job holds a read-only token.
+`.github/workflows/knowledge-registrar.yaml` is the workflow named "Knowledge Registrar", a copy of the ktl-sidecar template. It runs on pull requests that touch `.lokf/` or `knowledge_bundle/`, every Monday at 06:00 UTC and by hand.[^knowledge-registrar.yaml] Its `validate` job installs the sidecar's toolkit with `uv sync --locked`, runs `just lokf-check-refs`, which validates the bundle against the domain schema the sidecar's justfile names and resolves every relation target, runs `.lokf/scripts/knowledge-conventions.sh`, and checks any run record under `.lokf/runs/` against its schema. Its `provenance` job reads the pull request's reviews and commits to check that each new `human:` confirmation is backed by that person's approval or signed commit. When `KNOWLEDGE_CURATION_ENVIRONMENT` is set, an optional `attestation` job runs in the Environment it names. Every job holds a read-only token.
 
 [^knowledge-registrar.yaml]: .github/workflows/knowledge-registrar.yaml, the header comment, the on key and the jobs
