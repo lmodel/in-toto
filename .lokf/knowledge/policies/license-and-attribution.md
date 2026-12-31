@@ -20,11 +20,13 @@ sources:
     title: the License section
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T02:39:07Z"
+  at: "2026-12-31T13:22:31Z"
 status: draft
 verified:
   - by: process:ktl-librarian
     at: "2026-12-14T22:02:38Z"
+about:
+  - https://w3id.org/lmodel/in-toto/knowledge/datasets/attestation-copy
 ---
 
 # License and attribution

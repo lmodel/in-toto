@@ -11,16 +11,18 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-12-14T22:02:38Z"
+  at: "2026-12-31T13:22:31Z"
 status: draft
 verified:
   - by: process:ktl-librarian
     at: "2026-10-30T21:20:44Z"
+about:
+  - https://w3id.org/lmodel/in-toto/knowledge/services/documentation-site
 ---
 
 # Knowledge website (knowledge-website.yaml)
 
-`.github/workflows/knowledge-website.yaml` is the workflow named "Knowledge website", a copy of the ktl-website template. It runs every Monday at 05:23 UTC and by hand. It also runs on a push or a pull request that touches `website/`, `ktl-website/`, `.lokf/`, `knowledge_bundle/`, the README, `SPEC.md`, `docs/`, `.assets/`, the changelog, `.linkml/`, a schema under `src/*/schema/`, this workflow or the knowledge federation workflow.[^knowledge-website.yaml] Its `build` job runs under a read-only token, and a push builds on the default branch only. It:
+`.github/workflows/knowledge-website.yaml` is the workflow named "Knowledge website", a copy of the ktl-website template. It runs every Monday at 05:23 UTC and by hand. It also runs on a push or a pull request that touches `website/`, `ktl-website/`, `.lokf/`, `knowledge_bundle/`, the README, `SPEC.md`, `docs/`, `.assets/`, the changelog, `.linkml/`, a schema under `src/*/schema/`, an exhibit's card, this workflow or the knowledge federation workflow.[^knowledge-website.yaml] Its `build` job runs under a read-only token, and a push builds on the default branch only. It:
 
 - checks the repository out with its full history;
 - sets up uv;

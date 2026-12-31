@@ -11,11 +11,13 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T16:14:35Z"
+  at: "2026-12-31T13:22:31Z"
 status: draft
 verified:
   - by: process:ktl-librarian
     at: "2026-12-14T22:02:38Z"
+references:
+  - https://w3id.org/lmodel/in-toto/knowledge/policies/security-policy
 ---
 
 # Lint & docs (lint-and-docs.yaml)
@@ -25,6 +27,6 @@ verified:
 - `lint-scripts` runs ShellCheck over the tree;
 - `lint-workflows` runs actionlint;
 - `word-budgets` fails when `CONTRIBUTING.md` passes 1000 words or `SECURITY.md` 900;
-- `validate-markdown` runs markdownlint under `.markdownlint-cli2.jsonc`, lychee under `lychee.toml` with this repository's links on `main` remapped to the checkout, and codespell over every tracked Markdown file.
+- `validate-markdown` runs markdownlint under `.markdownlint-cli2.jsonc`; lychee under `lychee.toml`, with this repository's links on `main` remapped to the checkout, checked a second time a minute apart and failing the job only when both passes still fail, except a `raw.githubusercontent.com` link that answers 503 both times, which only warns; and codespell over every tracked Markdown file.
 
 [^lint-and-docs.yaml]: .github/workflows/lint-and-docs.yaml, the header comment, the on key and the jobs

@@ -24,7 +24,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-12-14T22:02:38Z"
+    at: "2026-12-31T13:22:31Z"
 ---
 
 # Cut a release

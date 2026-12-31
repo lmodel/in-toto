@@ -11,11 +11,13 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-12-14T22:02:38Z"
+  at: "2026-12-31T13:22:31Z"
 status: draft
 verified:
   - by: process:ktl-librarian
     at: "2026-10-30T21:20:44Z"
+dependsOn:
+  - https://w3id.org/lmodel/in-toto/knowledge/datasets/in-toto-linkml-schema
 ---
 
 # Knowledge Release (knowledge-release.yaml)
