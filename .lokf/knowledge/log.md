@@ -1,5 +1,19 @@
 # Change Log
 
+## 2026-12-31
+
+* **Changed**: the workflow's schedule fires daily at 05:17 UTC, not every Monday at 05:00 UTC, and a scheduled run goes ahead only on the one weekday `KNOWLEDGE_LIBRARIAN_DAY` or the repository's numeric ID names.
+* **Changed**: added the `lock` job, which checks the sync patch and its lock against the index before `publish` runs; `.github/workflows/knowledge-sync.yaml` now has four jobs, not three.
+* **Changed**: the trigger paths now also include an exhibit's card (`**/exhibit.json`); linked to Documentation site, which this workflow builds and publishes.
+* **Changed**: the schedule moved to 06:17 UTC, away from the top of the hour, not 06:00; linked to in-toto LinkML schema, whose domain-schema copy the `validate` job checks the bundle against.
+* **Changed**: linked to in-toto LinkML schema, whose domain-schema copy the `pack` job builds as `schema-<tag>-in-toto.yaml`.
+* **Changed**: lychee now checks a failed link a second time a minute later and tolerates a repeated 503 from raw.githubusercontent.com as a warning; linked to Security policy, whose word budget the `word-budgets` job enforces.
+* **Changed**: linked to The in-toto specification copy, whose files and licence this policy's second bullet covers.
+* **Changed**: the job now also closes the issue once the check passes, holds `actions: read` too, and tolerates one week of an unanswered source as a warning rather than a failure, from `scripts/check_upstream_release.py`'s new exit code 2.
+* **Changed**: `.github/dependabot.yml` now leaves the sidecar's `ktl` pin to the knowledge sync workflow instead of bumping it itself.
+* **Changed**: `scripts/check_upstream_release.py` now exits 2, not 1, for a source that only refused, was busy or broke off, and the workflow fails on that only after a second week running.
+* **Changed**: `tests/test_watch.py` also checks which failures `check_upstream_release.py` reads as a source that did not answer, from its new `_unanswered` helper.
+
 ## 2026-12-14
 
 * **Changed**: the eight vetted predicates hold 22 classes, not 15, recounted from `src/in_toto_linkml/schema/in_toto_predicates.yaml`.

@@ -15,6 +15,9 @@ generated:
 status: draft
 relatedTo:
   - https://w3id.org/lmodel/in-toto/knowledge/datasets/in-toto-linkml-schema
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:22:31Z"
 ---
 
 # Build and test (main.yaml)

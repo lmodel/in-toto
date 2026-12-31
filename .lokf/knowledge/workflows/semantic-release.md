@@ -19,6 +19,9 @@ status: draft
 relatedTo:
   - https://w3id.org/lmodel/in-toto/knowledge/workflows/knowledge-release
   - https://w3id.org/lmodel/in-toto/knowledge/playbooks/release
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:22:31Z"
 ---
 
 # Semantic release (semantic-release.yml)

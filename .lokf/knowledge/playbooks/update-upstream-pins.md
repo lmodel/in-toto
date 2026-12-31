@@ -19,19 +19,19 @@ sources:
     title: the pin, field and vetted-list tests
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T21:22:17Z"
+  at: "2026-12-31T13:22:31Z"
 status: draft
 ---
 
 # Update the upstream pins
 
-`scripts/check_upstream_release.py` runs every Monday in [Upstream watch](../workflows/upstream-watch.md) with the standard library alone. It asks the GitHub API for in-toto/attestation's latest release, the commit the pinned tag names, and the repository's file tree at the pinned commit and at the latest release. On each of these findings, it exits 1 and the workflow opens or updates an issue.[^check_upstream_release.py]
+`scripts/check_upstream_release.py` runs every Monday in [Upstream watch](../workflows/upstream-watch.md) with the standard library alone. It asks the GitHub API for in-toto/attestation's latest release, the commit the pinned tag names, and the repository's file tree at the pinned commit and at the latest release. On each of these findings, it exits 1 and the workflow opens or updates an issue; it exits 2, and the workflow only warns, when nothing else needs a person but a source did not answer.[^check_upstream_release.py]
 
 - **in-toto/attestation has a newer release** than v1.2.0. Read its changelog and the pages it changes, decide whether the schema moves to it, and replace the copy from that release.
 - **A newer release changes a pinned file** or **no longer holds one**. Replace the file from that tag, or find where the in-toto project now publishes it.
 - **The pinned tag names another commit** than the one pinned. Find out why it moved before trusting either.
 - **A copied file differs from its pinned blob**, or the copy holds a file the script does not pin.
-- **A check could not finish**, for example on a network error or a tree listing GitHub cut short. The report names the check and the error, and the other check still runs.
+- **A check could not finish**, for example on a network error or a tree listing GitHub cut short. The report names the check and the error, and the other check still runs. The workflow fails only when the source still has not answered the week after it first did not; a single unanswered week just warns.
 
 The script reports a file the in-toto project adds to `spec/v1/`, `spec/predicates/` or `protos/in_toto_attestation/` for information, and the run does not fail. It skips a file of the kinds it leaves out on purpose: the envelope and bundle pages, the definitions of SLSA's two predicates, the superseded versions and the template. `tests/test_watch.py` checks each of these reports against stubbed answers.
 

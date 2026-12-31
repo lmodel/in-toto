@@ -23,7 +23,7 @@ sources:
     title: the rule, neighbour and mapping tests
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T21:22:17Z"
+  at: "2026-12-31T13:22:31Z"
 status: draft
 ---
 
@@ -31,7 +31,7 @@ status: draft
 
 `tests/data/valid/` holds 53 examples and `tests/data/invalid/` 57 counter-examples, each named `ClassName-suffix.yaml` for the class it holds. Ten of the examples are the specification pages' own, in the schema's keys.[^data] `tests/test_data.py` loads each valid example into the generated dataclasses and validates it against the schema. It checks that each counter-example fails at the place its first line names, as `# Fails at: <JSON pointer>`, and that every class but the abstract predicate base has an example.[^test_data.py] There is a statement for each of the eight predicates. `tests/data/problem/valid/` holds a scan that found nothing, with an empty result list, which the validator accepts and the dataclasses read as a missing field.
 
-`tests/test_upstream.py` checks the copy against the watch's pins, every field of each copied protocol buffer message against a slot, and the header's pins. It checks the vetted list against the predicates page, each predicate's type URI and each vetted value's meaning against its page, and each example taken from a page against that page's values.[^test_upstream.py] `tests/test_watch.py` runs the upstream watch against stubbed GitHub answers: a newer release, a dropped or changed file, a network failure, a truncated tree, an added predicate page, a moved tag, and a token that never follows a redirect.[^test_watch.py]
+`tests/test_upstream.py` checks the copy against the watch's pins, every field of each copied protocol buffer message against a slot, and the header's pins. It checks the vetted list against the predicates page, each predicate's type URI and each vetted value's meaning against its page, and each example taken from a page against that page's values.[^test_upstream.py] `tests/test_watch.py` runs the upstream watch against stubbed GitHub answers: a newer release, a dropped or changed file, a network failure, a truncated tree, an added predicate page, a moved tag, a token that never follows a redirect, and which kinds of failure mean a source did not answer rather than a finding.[^test_watch.py]
 
 `tests/test_schema_rules.py` checks that the digest set's rules name every algorithm, and that every predicate is a kind of the statement's predicate. It holds the eight neighbours' copies in `tests/neighbours/` to their releases' checksums. It holds the adapt copy apart from LOKF's names and theirs, with two exceptions: the in-toto layer that slsa v0.7.0 still defines, and the keys `subject` and `value`, which the oscal and spdx copies share. It also checks that the copy roots only the predicate type and that every mapping uses a bound prefix.[^test_schema_rules.py]
 
